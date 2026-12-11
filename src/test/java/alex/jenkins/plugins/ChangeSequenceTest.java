@@ -55,6 +55,32 @@ class ChangeSequenceTest {
     }
 
     @Test
+    void testSortingKeepsEveryFileOnceWhenModifiedDatesAreEqual() {
+        TreeMap<String, Long> map = new TreeMap<>();
+        map.put("a.txt", 5L);
+        map.put("b.txt", 5L);
+        map.put("c.txt", 1L);
+
+        List<String> sortedList = Utils.createTimeSortedList(map);
+
+        assertEquals(List.of("c.txt", "a.txt", "b.txt"), sortedList);
+    }
+
+    @Test
+    void testReverseOrderKeepsEveryFileOnceWhenModifiedDatesAreEqual() {
+        FileSystemListParameterDefinition pd = new FileSystemListParameterDefinition("name", "description", "master", path, "", "FILE", "SINGLE_SELECT", "", "", true, true, false);
+        FileSystemListParameterDefinition.addTestGC(globalConfigAllowedPaths);
+        FilesLister fl = new FilesLister(pd.getSelectedEnumType(), pd.getRegexIncludePattern(), pd.getRegexExcludePattern(), pd.getPath(), pd.isSortByLastModified(), pd.isSortReverseOrder());
+
+        TreeMap<String, Long> map = new TreeMap<>();
+        map.put("a.txt", 5L);
+        map.put("b.txt", 5L);
+        map.put("c.txt", 1L);
+
+        assertEquals(List.of("b.txt", "a.txt", "c.txt"), fl.sortList(map));
+    }
+
+    @Test
     void testReverseOrder() {
         boolean sortByLastModified = true;
         boolean sortReverseOrder = true;
