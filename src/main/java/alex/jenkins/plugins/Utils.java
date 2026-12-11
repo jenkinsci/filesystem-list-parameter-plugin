@@ -4,8 +4,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
@@ -49,26 +47,15 @@ public class Utils {
 	}
 
 	static List<String> createTimeSortedList(Map<String, Long> map) {
-		List<String> list = new ArrayList<String>();
+		List<Map.Entry<String, Long>> entries = new ArrayList<>(map.entrySet());
 
-		Collection<Long> valuesC = map.values();
-		List<Long> sortList = new ArrayList<Long>(valuesC);
-		Collections.sort(sortList);
+		// oldest first; the sort is stable, so entries with the same date keep the iteration order of the map
+		entries.sort(Map.Entry.comparingByValue());
 
-		// iterate over sorted values
-		for (Long value : sortList) {
-
-			if (map.containsValue(value)) {
-
-				// key with lowest value will be added first
-				for (Map.Entry<String, Long> entry : map.entrySet()) {
-					if (value.equals(entry.getValue())) {
-						list.add(entry.getKey());
-					}
-				}
-			}
+		List<String> list = new ArrayList<>(entries.size());
+		for (Map.Entry<String, Long> entry : entries) {
+			list.add(entry.getKey());
 		}
-
 		return list;
 	}
 
