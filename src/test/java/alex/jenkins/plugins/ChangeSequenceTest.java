@@ -34,6 +34,27 @@ class ChangeSequenceTest {
     }
 
     @Test
+    void sortNumericPartsOfNames() {
+        TreeMap<String, Long> files = new TreeMap<>();
+        files.put("build10", 1L);
+        files.put("build2.12", 2L);
+        files.put("build2.3", 3L);
+        files.put("build02", 4L);
+        files.put("build2", 5L);
+        files.put("build99999999999999999999999", 6L);
+
+        FilesLister natural = new FilesLister(null, "", "", path, false, false, true);
+        assertEquals(List.of("build02", "build2", "build2.3", "build2.12", "build10",
+                "build99999999999999999999999"), natural.sortList(files));
+        FilesLister reverse = new FilesLister(null, "", "", path, false, true, true);
+        assertEquals("build10", reverse.sortList(files).get(1));
+        FilesLister date = new FilesLister(null, "", "", path, true, false, true);
+        assertEquals("build10", date.sortList(files).get(0));
+        FilesLister original = new FilesLister(null, "", "", path, false, false, false);
+        assertEquals(List.copyOf(files.keySet()), original.sortList(files));
+    }
+
+    @Test
     void testSorting() {
         //boolean sortByLastModified = true;
         //boolean sortReverseOrder = false;
@@ -87,7 +108,7 @@ class ChangeSequenceTest {
         boolean includePathInValue = false;
         FileSystemListParameterDefinition pd = new FileSystemListParameterDefinition("name", "description", "master", path, "", "FILE", "SINGLE_SELECT", "", "", sortByLastModified, sortReverseOrder, includePathInValue);
         FileSystemListParameterDefinition.addTestGC(globalConfigAllowedPaths);
-        FilesLister fl = new FilesLister(pd.getSelectedEnumType(), pd.getRegexIncludePattern(), pd.getRegexExcludePattern(), pd.getPath(), pd.isSortByLastModified(), pd.isSortReverseOrder());
+        FilesLister fl = new FilesLister(pd.getSelectedEnumType(), pd.getRegexIncludePattern(), pd.getRegexExcludePattern(), pd.getPath(), pd.isSortByLastModified(), pd.isSortReverseOrder(), pd.isSortAlphanumerically());
 
         TreeMap<String, Long> map = new TreeMap<>();
         String test1 = "test1";
@@ -111,7 +132,7 @@ class ChangeSequenceTest {
         boolean includePathInValue = false;
         FileSystemListParameterDefinition pd = new FileSystemListParameterDefinition("name", "description", "master", path, "", "FILE", "SINGLE_SELECT", "", "", sortByLastModified, sortReverseOrder, includePathInValue);
         FileSystemListParameterDefinition.addTestGC(globalConfigAllowedPaths);
-        FilesLister fl = new FilesLister(pd.getSelectedEnumType(), pd.getRegexIncludePattern(), pd.getRegexExcludePattern(), pd.getPath(), pd.isSortByLastModified(), pd.isSortReverseOrder());
+        FilesLister fl = new FilesLister(pd.getSelectedEnumType(), pd.getRegexIncludePattern(), pd.getRegexExcludePattern(), pd.getPath(), pd.isSortByLastModified(), pd.isSortReverseOrder(), pd.isSortAlphanumerically());
 
         TreeMap<String, Long> map = new TreeMap<>();
         String test1 = "test1";
