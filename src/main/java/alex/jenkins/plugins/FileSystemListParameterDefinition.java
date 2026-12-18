@@ -18,6 +18,7 @@ import java.util.regex.PatternSyntaxException;
 import org.apache.commons.lang3.StringUtils;
 import org.jenkinsci.Symbol;
 import org.kohsuke.stapler.DataBoundConstructor;
+import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
 import org.kohsuke.stapler.StaplerRequest;
 import org.kohsuke.stapler.StaplerRequest2;
@@ -162,6 +163,7 @@ public class FileSystemListParameterDefinition extends ParameterDefinition {
 	private String formSelectType;
 	private boolean sortByLastModified;
 	private boolean sortReverseOrder;
+	private boolean sortAlphanumerically;
 	private FsObjectTypes selectedEnumType;
 	private String regexIncludePattern;
 	private String regexExcludePattern;
@@ -305,9 +307,11 @@ public class FileSystemListParameterDefinition extends ParameterDefinition {
 		private String path;
 		private boolean isSortByLastModified;
 		private boolean isSortReverseOrder;
+		private boolean sortAlphanumerically;
 
 		FilesLister(FsObjectTypes selectedEnumType, String regexIncludePattern, String regexExcludePattern,
-				String path, boolean isSortByLastModified, boolean isSortReverseOrder) {
+				String path, boolean isSortByLastModified, boolean isSortReverseOrder, boolean sortAlphanumerically) {
+			this.sortAlphanumerically = sortAlphanumerically;
 			this.selectedEnumType = selectedEnumType;
 			this.regexIncludePattern = regexIncludePattern;
 			this.regexExcludePattern = regexExcludePattern;
@@ -427,6 +431,9 @@ public class FileSystemListParameterDefinition extends ParameterDefinition {
 				list = Utils.createTimeSortedList(map);
 			} else {
 				list.addAll(map.keySet());
+				if (sortAlphanumerically) {
+					list.sort(Utils::compareNames);
+				}
 			}
 			if (this.isSortReverseOrder) {
 				Collections.reverse(list);
@@ -467,7 +474,7 @@ public class FileSystemListParameterDefinition extends ParameterDefinition {
 		FilePath rootPath = new FilePath(channel, this.path);
 
 		return rootPath.act(new FilesLister(getSelectedEnumType(), getRegexIncludePattern(), getRegexExcludePattern(),
-				getPath(), isSortByLastModified(), isSortReverseOrder()));
+				getPath(), isSortByLastModified(), isSortReverseOrder(), isSortAlphanumerically()));
 	}
 
 	/*
@@ -559,6 +566,15 @@ public class FileSystemListParameterDefinition extends ParameterDefinition {
 
 	public boolean isSortByLastModified() {
 		return sortByLastModified;
+	}
+
+	public boolean isSortAlphanumerically() {
+		return sortAlphanumerically;
+	}
+
+	@DataBoundSetter
+	public void setSortAlphanumerically(boolean sortAlphanumerically) {
+		this.sortAlphanumerically = sortAlphanumerically;
 	}
 
 	public boolean isSortReverseOrder() {
