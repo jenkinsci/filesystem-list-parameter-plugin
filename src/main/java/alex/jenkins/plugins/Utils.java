@@ -2,7 +2,10 @@ package alex.jenkins.plugins;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigInteger;
 import java.nio.file.Path;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +47,33 @@ public class Utils {
 			LOGGER.warning(String.format(Messages.FileSystemListParameterDefinition_PathCheckError(), path));
 		}
 		return false;
+	}
+
+	private static final Pattern NAME_PART = Pattern.compile("[0-9]+|[^0-9]");
+
+	static int compareNames(String left, String right) {
+		Matcher a = NAME_PART.matcher(left);
+		Matcher b = NAME_PART.matcher(right);
+		while (a.find()) {
+			if (!b.find()) {
+				return 1;
+			}
+			String x = a.group();
+			String y = b.group();
+			int result = x.compareTo(y);
+			if (result != 0 && isNumber(x) && isNumber(y)) {
+				result = new BigInteger(x).compareTo(new BigInteger(y));
+			}
+			if (result != 0) {
+				return result;
+			}
+		}
+		// Break ties such as build02 and build2 deterministically.
+		return b.find() ? -1 : left.compareTo(right);
+	}
+
+	private static boolean isNumber(String part) {
+		return part.charAt(0) >= '0' && part.charAt(0) <= '9';
 	}
 
 	static List<String> createTimeSortedList(Map<String, Long> map) {
