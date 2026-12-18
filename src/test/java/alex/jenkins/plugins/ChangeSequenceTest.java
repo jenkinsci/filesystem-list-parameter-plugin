@@ -91,7 +91,7 @@ class ChangeSequenceTest {
     void testReverseOrderKeepsEveryFileOnceWhenModifiedDatesAreEqual() {
         FileSystemListParameterDefinition pd = new FileSystemListParameterDefinition("name", "description", "master", path, "", "FILE", "SINGLE_SELECT", "", "", true, true, false);
         FileSystemListParameterDefinition.addTestGC(globalConfigAllowedPaths);
-        FilesLister fl = new FilesLister(pd.getSelectedEnumType(), pd.getRegexIncludePattern(), pd.getRegexExcludePattern(), pd.getPath(), pd.isSortByLastModified(), pd.isSortReverseOrder());
+        FilesLister fl = new FilesLister(pd.getSelectedEnumType(), pd.getRegexIncludePattern(), pd.getRegexExcludePattern(), pd.getPath(), pd.isSortByLastModified(), pd.isSortReverseOrder(), pd.isSortAlphanumerically());
 
         TreeMap<String, Long> map = new TreeMap<>();
         map.put("a.txt", 5L);
