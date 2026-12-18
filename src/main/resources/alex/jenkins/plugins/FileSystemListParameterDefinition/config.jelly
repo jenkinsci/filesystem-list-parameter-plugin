@@ -84,6 +84,10 @@
 		<f:checkbox checked="${instance.sortByLastModified}"/>
 	</f:entry>
 
+	<f:entry title="Sort alphanumerically (build2 before build10)" field="sortAlphanumerically">
+		<f:checkbox checked="${instance.sortAlphanumerically}"/>
+	</f:entry>
+
 	<f:entry title="Sort in reverse order" field="sortReverseOrder">
 		<f:checkbox checked="${instance.sortReverseOrder}"/>
 	</f:entry>
