@@ -114,6 +114,9 @@ The order of the list can be reversed.
 -   **Sort by last modified date** - If true, the list of the parameter
     values will be sorted by last modified file attribute. Default order
     is alphabetic sort by parameter value.
+-   **Sort alphanumerically** - Compare numbers in names by value so
+    `build2` precedes `build10`. This option is off by default.
+    Sorting by last modified date takes precedence when both are selected.
 -   **Sort in reverse order** - If true, the list of the parameter
     values will be sorted in reverse order.
 -   **includePathInValue** - If true, the path will be prepended to the 
