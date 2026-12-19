@@ -10,7 +10,7 @@ For more information see the [homepage].
 
 # Change Log
 
-##### Version 0.0.19 (December 18 2026)
+##### Version 0.0.19 (December 19 2026)
 - Migrate Commons Lang 3
 - [JENKINS-76561](https://issues.jenkins.io/browse/JENKINS-76561) List each file once when sorting by last modified date
 - [JENKINS-31123](https://issues.jenkins.io/browse/JENKINS-31123) Document optional alphanumeric ordering
