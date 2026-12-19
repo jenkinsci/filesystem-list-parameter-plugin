@@ -11,7 +11,7 @@
 
   <groupId>aendter.jenkins.plugins</groupId>
   <artifactId>filesystem-list-parameter-plugin</artifactId>
-  <version>0.0.19</version>
+  <version>0.0.20-SNAPSHOT</version>
   <packaging>hpi</packaging>
 
   <name>Jenkins Filesystem List Parameter Plug-in</name>
